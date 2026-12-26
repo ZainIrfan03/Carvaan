@@ -37,7 +37,7 @@ const server = app.listen(0, async () => {
     ok(r.status === 413 || r.status === 400, 'oversized body rejected');
 
     console.log('Admin security');
-    for (const p of ['/api/admin/registrations', '/api/admin/stats', '/api/admin/export.csv', '/api/admin/me']) ok((await fetch(base + p)).status === 401, `GET ${p} without login → 401`);
+    for (const p of ['/api/admin/registrations', '/api/admin/stats', '/api/admin/export.csv', '/api/admin/me', '/api/admin/contact-messages']) ok((await fetch(base + p)).status === 401, `GET ${p} without login → 401`);
     ok((await fetch(base + '/api/admin/registrations/1', { method: 'DELETE' })).status === 401, 'DELETE without login → 401');
     ok((await post('/api/admin/login', { username: 'tester', password: 'wrong' })).status === 401, 'wrong password → 401');
     r = await fetch(base + '/api/admin/registrations', { headers: { Cookie: 'carvaan_admin=tester.9999999999999.forged' } });
@@ -48,6 +48,18 @@ const server = app.listen(0, async () => {
     ok(/HttpOnly/i.test(setCookie) && /SameSite=Strict/i.test(setCookie), 'session cookie is HttpOnly + SameSite=Strict');
     const cookie = setCookie.split(';')[0];
     const get = (p) => fetch(base + p, { headers: { Cookie: cookie } });
+
+    console.log('Contact inbox');
+    const query = { name: 'Sara Khan', email: 'Sara@Example.com', phone: '+92 300 1234567', message: 'Can I update the starting point for my ride?' };
+    r = await post('/api/contact', query);
+    ok(r.status === 201, 'Contact Us accepts a valid query');
+    r = await post('/api/contact', { ...query, message: 'Can I invite riders to an existing trip?' });
+    ok(r.status === 201, 'Contact Us stores a second query from the same rider');
+    r = await get('/api/admin/contact-messages?limit=1');
+    j = await r.json();
+    ok(j.total === 2 && j.rows.length === 1 && j.rows[0].message === 'Can I invite riders to an existing trip?' && r.headers.get('cache-control') === 'no-store', 'inbox lists the latest message first');
+    j = await (await get('/api/admin/contact-messages?page=2&limit=1')).json();
+    ok(j.page === 2 && j.rows[0]?.message === query.message && j.rows[0]?.phone === query.phone && j.rows[0]?.email === query.email.toLowerCase(), 'older message retains the sender details');
 
     console.log('Admin features');
     j = await (await get('/api/admin/registrations')).json();

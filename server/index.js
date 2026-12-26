@@ -55,6 +55,8 @@ app.use(cookieParser());
 
 // ---------- Prepared statements ----------
 const contactStmt = db.prepare('INSERT INTO contact_messages (name, email, phone, message) VALUES (?, ?, ?, ?)');
+const contactCount = db.prepare('SELECT COUNT(*) AS total FROM contact_messages');
+const contactPage = db.prepare('SELECT id, name, email, phone, message, created_at FROM contact_messages ORDER BY id DESC LIMIT ? OFFSET ?');
 
 // ---------- Public API ----------
 const submitLimiter = rateLimit({
@@ -124,9 +126,12 @@ app.post('/api/admin/logout', (_req, res) => {
   res.json({ ok: true });
 });
 app.get('/api/admin/me', requireAdmin, (_req, res) => res.json({ ok: true, user: ADMIN_USER }));
-app.get('/api/admin/contact-messages', requireAdmin, (_req, res) => {
-  const rows = db.prepare('SELECT id, name, email, phone, message, created_at FROM contact_messages ORDER BY id DESC LIMIT 200').all();
-  res.json({ ok: true, rows });
+app.get('/api/admin/contact-messages', requireAdmin, (req, res) => {
+  const limit = Math.min(200, Math.max(1, Number.parseInt(req.query.limit, 10) || 200));
+  const { total } = contactCount.get();
+  const page = Math.min(Math.max(1, Math.ceil(total / limit)), Math.max(1, Number.parseInt(req.query.page, 10) || 1));
+  const rows = contactPage.all(limit, (page - 1) * limit);
+  res.json({ ok: true, rows, total, page, limit });
 });
 
 // ---------- Admin data ----------

@@ -8,10 +8,10 @@ import Registrations, { emptyFilters } from './Registrations';
 const initialRows = { rows: [], total: 0, page: 1, limit: 25 };
 
 export default function AdminDashboard({ onLogout }) {
+  const [view, setView] = useState('inbox');
   const [filters, setFilters] = useState(emptyFilters);
   const [page, setPage] = useState(1);
   const [stats, setStats] = useState(null);
-  const [messages, setMessages] = useState([]);
   const [data, setData] = useState(initialRows);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
@@ -22,19 +22,19 @@ export default function AdminDashboard({ onLogout }) {
   const rowsUrl = '/api/admin/registrations?' + query.toString();
 
   useEffect(() => {
+    if (view !== 'registrations') return;
     let active = true;
-    Promise.all([request('/api/admin/stats'), request('/api/admin/contact-messages')]).then(([summary, inbox]) => {
+    request('/api/admin/stats').then(summary => {
       if (!active) return;
-      if (summary.status === 401 || inbox.status === 401) onLogout();
-      else if (summary.ok && inbox.ok) {
-        setStats(summary.data);
-        setMessages(inbox.data.rows);
-      } else setError('Could not load the dashboard.');
-    }).catch(() => { if (active) setError('Could not load the dashboard.'); });
+      if (summary.status === 401) onLogout();
+      else if (summary.ok) setStats(summary.data);
+      else setError('Could not load registration stats.');
+    }).catch(() => { if (active) setError('Could not load registration stats.'); });
     return () => { active = false; };
-  }, [revision, onLogout]);
+  }, [view, revision, onLogout]);
 
   useEffect(() => {
+    if (view !== 'registrations') return;
     let active = true;
     const timer = setTimeout(async () => {
       try {
@@ -48,7 +48,12 @@ export default function AdminDashboard({ onLogout }) {
       }
     }, 200);
     return () => { active = false; clearTimeout(timer); };
-  }, [rowsUrl, revision, onLogout]);
+  }, [view, rowsUrl, revision, onLogout]);
+
+  function openView(nextView) {
+    setError('');
+    setView(nextView);
+  }
 
   function changeFilter(name, value) {
     setFilters(current => ({ ...current, [name]: value }));
@@ -82,15 +87,20 @@ export default function AdminDashboard({ onLogout }) {
     <header className="adm-top">
       <div className="brand"><Brand linked={false} size={36} /><span className="adm-tag">Admin</span></div>
       <div className="adm-actions">
-        <a className="btn btn--ghost btn--sm" id="exportBtn" href={exportUrl}>Export CSV</a>
+        {view === 'registrations' && <a className="btn btn--ghost btn--sm" id="exportBtn" href={exportUrl}>Export CSV</a>}
         <button className="btn btn--ghost btn--sm" type="button" onClick={signOut}>Sign out</button>
       </div>
     </header>
     <main className="adm-main">
+      <nav className="adm-views" aria-label="Admin views">
+        <button className="btn btn--ghost btn--sm" type="button" aria-pressed={view === 'inbox'} onClick={() => openView('inbox')}>Contact inbox</button>
+        <button className="btn btn--ghost btn--sm" type="button" aria-pressed={view === 'registrations'} onClick={() => openView('registrations')}>Previous registrations</button>
+      </nav>
       {error && <p role="alert">{error}</p>}
-      <DashboardStats stats={stats} />
-      <Registrations cities={stats?.cities || []} filters={filters} changeFilter={changeFilter} reset={() => { setFilters(emptyFilters); setPage(1); }} data={data} changePage={setPage} onDelete={deleteRegistration} />
-      <ContactMessages messages={messages} />
+      {view === 'inbox' ? <ContactMessages onLogout={onLogout} /> : <>
+        <DashboardStats stats={stats} />
+        <Registrations cities={stats?.cities || []} filters={filters} changeFilter={changeFilter} reset={() => { setFilters(emptyFilters); setPage(1); }} data={data} changePage={setPage} onDelete={deleteRegistration} />
+      </>}
     </main>
   </div>;
 }

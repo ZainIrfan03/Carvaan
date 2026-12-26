@@ -1,5 +1,4 @@
 import previews from '../../shared/ridePreviews.cjs';
-import { ROUTES } from '../../shared/site.cjs';
 import RidePreview from '../components/RidePreview';
 import { useScrollChapters } from '../hooks/useScrollChapters';
 
@@ -8,7 +7,7 @@ export default function RideShowcase() {
   return (
     <section className="tour" id="features" aria-labelledby="tour-title">
       <div className="wrap">
-        <h2 id="tour-title">Your Group Ride, From Start to Finish.</h2>
+        <h2 id="tour-title">From the meetup to the last stop.</h2>
         <div className="tour-track" ref={trackRef}>
           <div className="tour-layout" ref={panelRef}>
             <div className="tour-stops">
@@ -30,7 +29,6 @@ export default function RideShowcase() {
                   </article>
                 ))}
               </div>
-              <a className="tour-link" href={ROUTES.features}>Explore all features <span aria-hidden="true">→</span></a>
             </div>
             <RidePreview />
           </div>

@@ -10,7 +10,7 @@ export default function FeaturesPage() {
       <header className="feature-cover">
         <video ref={videoRef} className={'feature-cover__video' + (playing ? ' is-playing' : '')}
           muted playsInline loop preload="none" aria-hidden="true">
-          <source src="/video/carvaan-hero.webm" type="video/webm"/>
+          <source src="/video/carvaan-features-hero.mp4" type="video/mp4"/>
         </video>
         <div className="feature-cover__copy">
           <p className="eyebrow">CARVAAN Features</p>

@@ -35,9 +35,3 @@ export const rideQuestions = [
     answer: 'The trip owner can edit the route or stops after creating the ride. CARVAAN recalculates the distance and estimated riding time. If the meeting point or departure time changes, tell your crew in the trip chat.',
   },
 ];
-
-export const platformNotes = [
-  ['The mobile app and dashboard', 'Riders use a Flutter app. The team uses a separate web dashboard. Both reach Marshal, the Laravel backend, through an Nginx gateway. Passport handles authorisation and MySQL holds the account, trip and community records.'],
-  ['Maps, weather and communication', 'Google Maps supplies places and routes. Open-Meteo supplies forecasts. Socket.IO carries chat and location updates, while Firebase Cloud Messaging delivers device notifications.'],
-  ['The assistant service', 'A separate Python/FastAPI service has its own SQLite database and 16 tools. It uses OpenAI with DeepSeek as a fallback. Automated behaviour checks exercise the planning and confirmation safeguards.'],
-];

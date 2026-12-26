@@ -505,7 +505,7 @@ fieldset.chips::after{content:"";display:block;clear:both}
 
 /* Feature directory */
 .feature-guide { --guide-gutter:clamp(22px,5vw,96px); }
-.feature-cover { position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(450px,42vw,800px); margin-top:calc(-1 * var(--nav-h)); padding-top:var(--nav-h); background:#15191a url(/img/features-hero.webp) center/cover; border-bottom:1px solid var(--line); }
+.feature-cover { position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(450px,42vw,800px); margin-top:calc(-1 * var(--nav-h)); padding-top:var(--nav-h); background:#15191a url(/img/carvaan-features-hero.webp) center/cover; border-bottom:1px solid var(--line); }
 .feature-cover__video { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; opacity:0; }
 .feature-cover__video.is-playing { opacity:1; }
 .feature-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#090b10a3,transparent 28%),linear-gradient(90deg,#10121694,transparent 65%); }
@@ -537,8 +537,8 @@ fieldset.chips::after{content:"";display:block;clear:both}
 .feature-story__copy p:not(.eyebrow) { color:var(--soft); margin-top:14px; max-width:52ch; }
 .feature-story__copy blockquote { margin:18px 0 0; padding-left:14px; border-left:2px solid var(--accent); }
 @media(max-width:760px) {
-  .feature-cover { background-position:64% center; }
-  .feature-cover__video { object-position:64% center; }
+  .feature-cover { background-position:76% center; }
+  .feature-cover__video { object-position:76% center; }
   .feature-cover::before { background:linear-gradient(100deg,#101216db,#10121666); }
   .feature-cover__copy { padding-block:32px; }
   .feature-story { display:flex; flex-direction:column; align-items:stretch; gap:20px; }
@@ -546,9 +546,9 @@ fieldset.chips::after{content:"";display:block;clear:both}
 
 }
 
-/* Rider guide and project story */
-.ride-manual,.carvaan-story { --page-edge:clamp(22px,6vw,100px); }
-.manual-head,.manual-start,.manual-paths,.manual-changes,.story-cover,.story-origin,.story-platform,.story-contact { padding-inline:var(--page-edge); }
+/* Rider guide */
+.ride-manual { --page-edge:clamp(22px,6vw,100px); }
+.manual-head { padding-inline:var(--page-edge); }
 .manual-head {
   margin-top:calc(-1 * var(--nav-h));
   padding-block:calc(var(--nav-h) + clamp(42px,6vw,84px)) clamp(42px,6vw,84px);
@@ -558,52 +558,21 @@ fieldset.chips::after{content:"";display:block;clear:both}
     url(/img/how-it-works-hero.jpg) right center/cover #101115;
   border-bottom:1px solid var(--line);
 }
-.manual-head h1,.story-cover h1 { max-width:16ch; font-size:clamp(2.7rem,5.6vw,5.6rem); line-height:1.03; }
-.manual-head h1 + p,.manual-start p,.manual-changes p,.story-platform > p { color:var(--soft); max-width:70ch; }
-.manual-head nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
-.manual-head nav a { padding:10px 16px; border:1px solid var(--line2); border-radius:8px; color:#ffad81; }
-.manual-head nav span { margin-left:10px; }
-.manual-start,.story-origin { display:grid; grid-template-columns:minmax(200px,1fr) 2fr; align-items:baseline; gap:clamp(20px,5vw,72px); padding-block:clamp(36px,5vw,72px); }
-.ride-manual h2,.carvaan-story h2 { font-size:clamp(1.6rem,2.7vw,2.7rem); }
-.manual-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,32px); }
-.manual-paths section { border:1px solid var(--line2); border-radius:20px; background:var(--bg2); padding:clamp(22px,3vw,42px); }
-.manual-paths section:target { border-color:var(--accent); }
-.manual-paths header { border-bottom:1px solid var(--line2); padding-bottom:18px; }
-.manual-paths ol { list-style:decimal-leading-zero; padding-left:2.4rem; }
-.manual-paths li { padding-left:6px; margin-top:22px; }
-.manual-paths li::marker { color:var(--accent); font-weight:700; }
-.manual-paths h3 { font-size:1.12rem; }
-.manual-paths p { color:var(--soft); margin-top:6px; }
-.manual-changes,.story-platform { padding-block:clamp(36px,5vw,72px); }
-.manual-changes p,.manual-head h1 + p,.story-cover h1 + p,.story-origin p + p { margin-top:16px; }
-.manual-changes a,.story-contact a { display:inline-block; margin-top:18px; }
-.story-cover { min-height:clamp(360px,38vw,540px); display:flex; align-items:center; padding-block:44px; background:linear-gradient(90deg,#101115f5 5%,#101115c9 51%,#1011153b),url(/img/hero.webp) center 56%/cover; }
-.story-cover h1 + p { max-width:51ch; color:#ece9e4; }
-.story-origin p,.story-platform details p { color:var(--soft); }
-.story-platform { background:var(--bg2); }
-.story-platform > p { margin:12px 0 28px; }
-.story-platform details { border-top:1px solid var(--line2); }
-.story-platform details:last-child { border-bottom:1px solid var(--line2); }
-.story-platform summary { cursor:pointer; padding:19px 0; font-weight:600; }
-.story-platform summary::marker { color:var(--accent); }
-.story-platform details p { max-width:82ch; padding-bottom:20px; }
-.story-contact { padding-block:36px; }
-.story-contact p { font-size:1.16rem; font-weight:600; }
+.manual-head h1 { max-width:16ch; }
+.manual-head h1 + p { margin-top:16px; }
+.ride-manual h2 { font-size:clamp(1.6rem,2.7vw,2.7rem); }
 @media(max-width:760px) {
-  .manual-start,.manual-paths,.story-origin { grid-template-columns:1fr; }
   .manual-head {
     background-image:linear-gradient(180deg,#0e0e12c2,transparent 35%),
       linear-gradient(90deg,#101115d1,#10111575), url(/img/how-it-works-hero.jpg);
   }
-  .manual-head nav a { padding:10px 12px; }
-  .story-cover { background-image:linear-gradient(90deg,#101115ed,#1011159e),url(/img/hero-900.webp); }
 }
 
 /* Illustrated rider guides */
 .field-cover { min-height:clamp(420px,38vw,620px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
 .field-cover h1 { font-size:clamp(3.4rem,6.8vw,7rem); letter-spacing:-.055em; line-height:.98; }
 .field-cover h1 + p { max-width:40ch; font-size:clamp(1rem,1.35vw,1.25rem); color:#ece9e5; }
-.field-action { display:inline-flex; align-items:center; gap:22px; padding:12px 19px; margin-top:23px; border-radius:9px; background:#ff9e62; color:#24150d; font-weight:600; }
+.field-cover .store-badge { margin-top:18px; }
 .field-body { width:min(100%,1480px); margin:auto; padding:clamp(34px,4vw,64px) var(--page-edge); }
 .field-choice h2 { margin-bottom:20px; }
 .field-choice nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,30px); }
@@ -646,4 +615,61 @@ fieldset.chips::after{content:"";display:block;clear:both}
 @media(prefers-reduced-motion:reduce) {
   .field-choice__card:hover img { transform:none; }
   .field-instructions li,.field-instructions li > span { transition:none; }
+}
+
+/* About CARVAAN */
+.carvaan-story { --about-edge:clamp(22px,6vw,100px); --about-ink:#fff3e8; }
+.about-hero {
+  min-height:clamp(520px,72svh,810px);
+  margin-top:calc(-1 * var(--nav-h));
+  display:grid;
+  align-items:center;
+  padding:calc(var(--nav-h) + 34px) var(--about-edge) 48px;
+  background:
+    linear-gradient(180deg,#0b0d12b3,transparent 28%,transparent 72%,#0e0e12e6),
+    linear-gradient(90deg,#101317bf 0%,#10131760 44%,transparent 76%),
+    url(/img/about-chai-stop.jpg) right center/cover #181c23;
+}
+.about-hero__copy { max-width:53ch; }
+.about-hero h1 { font-size:clamp(3rem,5.9vw,6.5rem); letter-spacing:-.055em; line-height:1; color:var(--about-ink); }
+.about-hero .eyebrow { color:#ffab79; }
+.about-hero h1 + p { max-width:37ch; margin-top:20px; color:#f1dfd5; font-size:clamp(.98rem,1.4vw,1.18rem); }
+.about-hero .store-badge { margin-top:12px; }
+.about-intro { background:var(--bg2); border-bottom:1px solid var(--line); }
+.about-intro__inner { max-width:1480px; margin:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:clamp(24px,4.5vw,70px); padding:clamp(38px,5vw,76px) var(--about-edge); }
+.about-intro h2 { color:var(--about-ink); font-size:clamp(2.1rem,3.8vw,4rem); margin-bottom:clamp(16px,2vw,28px); }
+.about-intro__copy p { max-width:55ch; color:var(--soft); font-size:clamp(1rem,1.3vw,1.18rem); }
+.about-intro__copy p + p { margin-top:18px; }
+.about-intro__photos { display:grid; grid-template-columns:minmax(0,.96fr) minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(9px,1.4vw,22px); aspect-ratio:1.5; }
+.about-intro__photos img { display:block; width:100%; height:100%; object-fit:cover; border-radius:clamp(13px,2.15vw,30px); }
+.about-intro__portrait { grid-area:1 / 2 / 3 / 3; object-position:center 55%; }
+.about-wrap { max-width:1480px; margin:auto; padding:clamp(48px,6vw,92px) var(--about-edge); }
+.about-origin h2 { color:var(--about-ink); text-align:center; font-size:clamp(2.75rem,6vw,6rem); letter-spacing:-.045em; }
+.about-origin__text { margin:clamp(20px,3vw,34px) auto 0; text-align:center; }
+.about-origin__text p { color:var(--soft); font-size:clamp(.99rem,1.42vw,1.3rem); line-height:1.7; }
+.about-origin__text p + p { margin-top:clamp(18px,2.2vw,30px); }
+.about-purpose__copy p { color:var(--soft); font-size:clamp(.99rem,1.25vw,1.16rem); }
+.about-purpose__copy p + p { margin-top:16px; }
+.about-purpose { display:grid; gap:clamp(44px,6vw,94px); margin-top:clamp(52px,7vw,108px); }
+.about-purpose__row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:clamp(26px,4vw,66px); }
+.about-purpose__copy h2 { color:var(--about-ink); font-size:clamp(2.05rem,3.65vw,3.95rem); margin-bottom:clamp(17px,2vw,28px); }
+.about-purpose__mission .about-purpose__copy { grid-area:1 / 2; }
+.about-purpose__photo { grid-area:1 / 1; width:100%; aspect-ratio:4 / 3; object-fit:cover; border-radius:clamp(20px,3vw,44px); }
+.about-purpose__pair { display:grid; grid-template-columns:1.14fr 1fr; align-items:center; gap:clamp(10px,2vw,26px); }
+.about-purpose__pair img { width:100%; aspect-ratio:3 / 4; object-fit:cover; border-radius:clamp(16px,2.7vw,36px); }
+.about-purpose__pair img:first-child { aspect-ratio:2 / 3; }
+@media(max-width:760px) {
+  .about-hero {
+    min-height:clamp(570px,82svh,715px);
+    align-items:end;
+    background-image:linear-gradient(180deg,#0b0d12b8,transparent 28%,#0b0d1272 52%,#0e0e12 100%), url(/img/about-chai-stop.jpg);
+    background-position:center,80% center;
+  }
+  .about-intro__inner,.about-purpose__row { grid-template-columns:1fr; }
+  .about-purpose__mission .about-purpose__copy,.about-purpose__photo { grid-area:auto; }
+}
+@media(max-height:650px) {
+  .about-hero { min-height:min(520px,100svh); padding-block:calc(var(--nav-h) + 20px) 26px; }
+  .about-hero h1 { font-size:clamp(2.25rem,min(5.5vw,8.8svh),4rem); }
+  .about-hero h1 + p { margin-top:14px; }
 }

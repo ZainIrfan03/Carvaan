@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ridePaths, rideQuestions } from '../../shared/pageGuides';
+import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
 import Faq from '../sections/Faq';
 
 const guideArt = {
@@ -82,7 +83,10 @@ export default function HowItWorksPage() {
         <p className="eyebrow">How it works</p>
         <h1>Your first ride<br />starts here.</h1>
         <p>Bring a route of your own or meet a group heading your way.</p>
-        <a className="field-action" href="#choose-guide">Choose your ride guide <span aria-hidden="true">↓</span></a>
+        <a className="store-badge" href={GOOGLE_PLAY_URL} aria-label="Find CARVAAN on Google Play">
+          <img src="/img/google-play-mark.svg" width="26" height="30" alt="" />
+          <span><small>GET IT ON</small><strong>Google Play</strong></span>
+        </a>
       </header>
       <div className="field-body">
         <section id="choose-guide" className="field-choice">

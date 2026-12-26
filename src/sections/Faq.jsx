@@ -1,6 +1,6 @@
 import { ROUTES } from '../../shared/site.cjs';
 
-const questions = [
+const homeQuestions = [
   {
     question: 'How do I install CARVAAN on Android?',
     answer: <>Open the <a href={ROUTES.download}>download page</a> and follow the Google Play link. Find CARVAAN in the store, then tap Install on your Android phone.</>,
@@ -28,10 +28,11 @@ const questions = [
   },
 ];
 
-export default function Faq() {
+export default function Faq({ id = 'faq', questions = homeQuestions }) {
+  const titleId = id + '-title';
   return (
-    <section className="sec sec--alt" id="faq" aria-labelledby="faq-title">
-      <header className="sec__head reveal"><h2 id="faq-title">Frequently Asked Questions</h2></header>
+    <section className="sec sec--alt faq-section" id={id} aria-labelledby={titleId}>
+      <header className="sec__head reveal"><h2 id={titleId}>Frequently Asked Questions</h2></header>
       <div className="faq">
         {questions.map(({ question, answer, id }) => (
           <details key={question} id={id}>

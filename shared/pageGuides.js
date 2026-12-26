@@ -17,6 +17,25 @@ export const ridePaths = [
   },
 ];
 
+export const rideQuestions = [
+  {
+    question: 'What if I need to cancel my ride?',
+    answer: 'Open the trip from your own rides and cancel your participation. If the group is already expecting you, send a quick message to the organiser so they know you won’t be at the meeting point.',
+  },
+  {
+    question: 'How do I start my first ride?',
+    answer: 'Sign in and finish setting up your rider profile. Open New trip to set your own route. For a first outing on your own, select Solo. If you’d rather ride with others, browse Nearby rides and choose a trip that fits your schedule.',
+  },
+  {
+    question: 'What if my join request is still pending?',
+    answer: 'The organiser still needs to review it. Check your ride notifications before leaving for the meeting point. You’ll be on the approved rider list once they accept.',
+  },
+  {
+    question: 'Can I change the route after creating a trip?',
+    answer: 'The trip owner can edit the route or stops after creating the ride. CARVAAN recalculates the distance and estimated riding time. If the meeting point or departure time changes, tell your crew in the trip chat.',
+  },
+];
+
 export const platformNotes = [
   ['The mobile app and dashboard', 'Riders use a Flutter app. The team uses a separate web dashboard. Both reach Marshal, the Laravel backend, through an Nginx gateway. Passport handles authorisation and MySQL holds the account, trip and community records.'],
   ['Maps, weather and communication', 'Google Maps supplies places and routes. Open-Meteo supplies forecasts. Socket.IO carries chat and location updates, while Firebase Cloud Messaging delivers device notifications.'],

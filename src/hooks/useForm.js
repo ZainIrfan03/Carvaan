@@ -39,7 +39,7 @@ export function useForm({ endpoint, validate }) {
         setErrors(result.data.errors || {});
         const first = Object.keys(result.data.errors || {})[0];
         if (first) form.elements[first]?.focus();
-        setStatus({ text: result.data.message || 'Please try again.', duplicate: result.status === 409 });
+        setStatus({ text: result.data.message || 'Please try again.' });
         return;
       }
       form.reset();

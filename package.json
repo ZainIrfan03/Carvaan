@@ -1,7 +1,7 @@
 {
   "name": "carvaan-waitlist",
   "version": "1.0.0",
-  "description": "CARVAAN early-access waitlist website",
+  "description": "CARVAAN website and contact inbox",
   "main": "server/index.js",
   "scripts": {
     "build": "node scripts/build.cjs",
@@ -9,7 +9,9 @@
     "start": "node server/index.js",
     "dev": "node scripts/dev.cjs",
     "pretest": "npm run build",
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "cloudflare:build": "node scripts/cloudflare-assets.cjs && cf build",
+    "cloudflare:preview": "vite preview --port 8787 --strictPort"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -24,5 +26,10 @@
   "private": true,
   "engines": {
     "node": ">=24"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.4.0",
+    "vite": "^8.4.6"
   }
 }

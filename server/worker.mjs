@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { httpServerHandler } from 'cloudflare:node';
 import { createServer } from 'node:http';
+import assets from '../.build/client-assets.json';
 import { renderPage } from '../src/render.jsx';
 import appModule from './app.js';
 
@@ -31,7 +32,7 @@ const app = appModule.createApp({
   settings: env,
   store,
   renderPage,
-  assetUrl: '/assets/client.js',
+  assets,
   siteUrl: env.SITE_URL,
   contactLimiter: limit('CONTACT_LIMIT', 'Too many attempts. Please try again in a few minutes.'),
   loginLimiter: limit('LOGIN_LIMIT', 'Too many login attempts. Try again later.'),

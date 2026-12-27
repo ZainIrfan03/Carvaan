@@ -1,9 +1,9 @@
 const { spawn } = require('node:child_process');
 const esbuild = require('esbuild');
-const { browser, server, root } = require('./build.cjs');
+const { clientBuild, server, root } = require('./build.cjs');
 
 async function start() {
-  const contexts = await Promise.all([esbuild.context(browser), esbuild.context(server)]);
+  const contexts = await Promise.all([esbuild.context(clientBuild()), esbuild.context(server)]);
   try {
     await Promise.all(contexts.map(context => context.rebuild()));
     await Promise.all(contexts.map(context => context.watch()));

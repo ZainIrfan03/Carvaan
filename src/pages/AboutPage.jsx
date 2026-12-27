@@ -1,4 +1,5 @@
 import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 export default function AboutPage() {
   return (
@@ -23,10 +24,10 @@ export default function AboutPage() {
             <p>A weekend loop near home and a longer ride into the valleys feel different, but both are shaped by the people you go with. We build for the way riders here already travel, with early starts, roadside stops, and time to wait for the person behind.</p>
           </div>
           <div className="about-intro__photos">
-            <img src="/img/about-intro-checks.jpg" width="1536" height="1024" alt="A rider checking a motorcycle tyre before departure" loading="lazy" />
-            <img src="/img/about-intro-meet.jpg" width="1536" height="1024" alt="Two motorcyclists greeting each other at an early morning meetup" loading="lazy" />
-            <img className="about-intro__portrait" src="/img/about-intro-lookout.jpg"
-              width="1086" height="1448" alt="A touring rider and motorcycle overlooking a mountain lake in Pakistan" loading="lazy" />
+            <ResponsiveImage name="about-intro-checks" widths={[440, 800]} sizes="(max-width: 760px) 44vw, 22vw" width="1536" height="1024" alt="A rider checking a motorcycle tyre before departure" />
+            <ResponsiveImage name="about-intro-meet" widths={[440, 800]} sizes="(max-width: 760px) 44vw, 22vw" width="1536" height="1024" alt="Two motorcyclists greeting each other at an early morning meetup" />
+            <ResponsiveImage className="about-intro__portrait" name="about-intro-lookout" widths={[440, 800]} sizes="(max-width: 760px) 44vw, 22vw"
+              width="1086" height="1448" alt="A touring rider and motorcycle overlooking a mountain lake in Pakistan" />
           </div>
         </div>
       </section>
@@ -50,8 +51,8 @@ export default function AboutPage() {
               <p>We aim to give organisers less coordination work and give riders a clearer sense of what to expect. That means designing for ordinary moments that matter, such as agreeing where to regroup or making sure a change of plan reaches the whole crew.</p>
               <p>We want the app to fit the way riders already look out for each other. The group makes the decisions. Our job is to make those decisions easier to share and act on.</p>
             </div>
-            <img className="about-purpose__photo" src="/img/about-mission.jpg" width="1536" height="1024"
-              alt="Two riders reviewing the route together beside their parked motorcycles" loading="lazy" />
+            <ResponsiveImage className="about-purpose__photo" name="about-mission" widths={[560, 1120]} sizes="(max-width: 760px) 90vw, 44vw" width="1536" height="1024"
+              alt="Two riders reviewing the route together beside their parked motorcycles" />
           </section>
           <section className="about-purpose__row about-purpose__vision" aria-labelledby="about-vision">
             <div className="about-purpose__copy">
@@ -61,10 +62,10 @@ export default function AboutPage() {
               <p>We want a first group ride to be the start of an ongoing connection. Over time, the rider who once needed an invitation can be the person who makes room for somebody new.</p>
             </div>
             <div className="about-purpose__pair">
-              <img src="/img/about-vision-mentoring.jpg" width="1448" height="1086"
-                alt="Two motorcyclists sharing what they know about a route beside a river" loading="lazy" />
-              <img src="/img/about-vision-bridge.jpg" width="1122" height="1402"
-                alt="Three motorcycle riders crossing a stone bridge together in a mountain valley" loading="lazy" />
+              <ResponsiveImage name="about-vision-mentoring" widths={[440, 800]} sizes="(max-width: 760px) 44vw, 22vw" width="1448" height="1086"
+                alt="Two motorcyclists sharing what they know about a route beside a river" />
+              <ResponsiveImage name="about-vision-bridge" widths={[440, 800]} sizes="(max-width: 760px) 44vw, 22vw" width="1122" height="1402"
+                alt="Three motorcycle riders crossing a stone bridge together in a mountain valley" />
             </div>
           </section>
         </div>

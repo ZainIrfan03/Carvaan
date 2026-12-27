@@ -9,6 +9,18 @@ const ROUTES = {
   terms: '/terms',
   admin: '/admin',
 };
+const PAGE_COMPONENTS = {
+  home: 'HomePage',
+  features: 'FeaturesPage',
+  how: 'HowItWorksPage',
+  about: 'AboutPage',
+  contact: 'ContactPage',
+  download: 'DownloadPage',
+  privacy: 'PrivacyPage',
+  terms: 'TermsPage',
+  admin: 'AdminPage',
+  notFound: 'NotFoundPage',
+};
 const PAGE_TITLES = {
   home: 'Smart Motorcycle Riding & Group Ride Platform',
   features: 'Features', how: 'How It Works', about: 'About Us', contact: 'Contact Us',
@@ -18,7 +30,7 @@ const PAGE_TITLES = {
 const BRAND = {
   name: 'CARVAAN',
   logo: '/img/logo-emblem-sm.webp',
-  largeLogo: '/img/logo-emblem.webp',
+  largeLogo: '/img/logo-emblem-160.webp',
   description: 'A motorcycle riding and group-tour platform for riders in Pakistan.',
   email: 'hello.carvaan@gmail.com',
 };
@@ -34,4 +46,4 @@ const NAV_LABELS = { ...PAGE_TITLES, home: 'Home' };
 
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/search?q=CARVAAN&c=apps';
 
-module.exports = { GOOGLE_PLAY_URL, ROUTES, PAGE_TITLES, BRAND, SOCIAL_PROFILES, NAVIGATION, NAV_LABELS };
+module.exports = { GOOGLE_PLAY_URL, ROUTES, PAGE_TITLES, PAGE_COMPONENTS, BRAND, SOCIAL_PROFILES, NAVIGATION, NAV_LABELS };

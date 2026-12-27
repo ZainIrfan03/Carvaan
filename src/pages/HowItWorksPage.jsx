@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ridePaths, rideQuestions } from '../../shared/pageGuides';
 import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
 import Faq from '../sections/Faq';
+import ResponsiveImage from '../components/ResponsiveImage';
 
 const guideArt = {
-  organise: { image: 'guide-organiser.jpg', alt: 'A ride organiser tracing a route on a paper map at a roadside tea stop.', role: 'Ride organiser' },
-  join: { image: 'guide-rider.jpg', alt: 'A rider meeting the group beside a mountain bridge.', role: 'Group rider' },
+  organise: { image: 'guide-organiser', alt: 'A ride organiser tracing a route on a paper map at a roadside tea stop.', role: 'Ride organiser' },
+  join: { image: 'guide-rider', alt: 'A rider meeting the group beside a mountain bridge.', role: 'Group rider' },
 };
 
 function GuidePanel({ path }) {
@@ -93,7 +94,8 @@ export default function HowItWorksPage() {
           <h2>How are you riding?</h2>
           <nav aria-label="Pick your role">{ridePaths.map(path => (
             <a key={path.id} href={'#' + path.id} className={'field-choice__card field-choice__' + path.id}>
-              <img src={'/img/' + guideArt[path.id].image} width="1536" height="1024" loading="lazy" alt={guideArt[path.id].alt} />
+              <ResponsiveImage name={guideArt[path.id].image} widths={[640, 1120]} sizes="(max-width: 700px) 90vw, 44vw"
+                width="1536" height="1024" alt={guideArt[path.id].alt} />
               <div><strong>{path.title}</strong><span>{path.intro}</span></div>
               <i aria-hidden="true">↘</i>
             </a>

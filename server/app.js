@@ -7,7 +7,7 @@ const rateLimit = require('express-rate-limit');
 
 const { BRAND, ROUTES, SOCIAL_PROFILES } = require('../shared/site.cjs');
 const { validateContact } = require('../shared/validateContact.cjs');
-function createApp({ settings, store, renderPage, assetUrl, siteUrl, contactLimiter, loginLimiter, mountAssets }) {
+function createApp({ settings, store, renderPage, assets, siteUrl, contactLimiter, loginLimiter, mountAssets }) {
   const IS_PROD = settings.NODE_ENV === 'production';
   const contactEmail = settings.CONTACT_EMAIL || BRAND.email;
   const CONTACT_EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(contactEmail) ? contactEmail : '';
@@ -45,6 +45,10 @@ function createApp({ settings, store, renderPage, assetUrl, siteUrl, contactLimi
       crossOriginEmbedderPolicy: false,
     })
   );
+  app.use('/api/admin', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
   app.use(express.json({ limit: '16kb' }));
   app.use(cookieParser());
 
@@ -97,7 +101,6 @@ function createApp({ settings, store, renderPage, assetUrl, siteUrl, contactLimi
   function requireAdmin(req, res, next) {
     if (!adminEnabled) return res.status(503).json({ ok: false, message: 'Admin is not configured. Set ADMIN_PASSWORD and SESSION_SECRET.' });
     if (!tokenValid(req.cookies.carvaan_admin)) return res.status(401).json({ ok: false, message: 'Please sign in.' });
-    res.set('Cache-Control', 'no-store');
     next();
   }
 
@@ -184,10 +187,10 @@ function createApp({ settings, store, renderPage, assetUrl, siteUrl, contactLimi
 
   // ---------- SEO + static ----------
   function sendPage(res, page, status = 200) {
-    if (page === 'admin') res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (page === 'admin') res.set({ 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
     res.status(status).type('html').send(renderPage({
       page, email: CONTACT_EMAIL, profiles, year: new Date().getFullYear(),
-    }, SITE_URL, assetUrl));
+    }, SITE_URL, assets));
   }
 
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`));

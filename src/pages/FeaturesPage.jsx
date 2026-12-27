@@ -4,14 +4,16 @@ import { useHeroVideo } from '../hooks/useHeroVideo';
 import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
 
 export default function FeaturesPage() {
-  const { videoRef, playing } = useHeroVideo();
+  const { videoRef, playing } = useHeroVideo('/video/carvaan-features-hero-1120.mp4', '/video/carvaan-features-hero-720.mp4');
   return (
     <div className="feature-guide">
       <header className="feature-cover">
+        <picture className="feature-cover__poster">
+          <source media="(max-width: 760px)" srcSet="/img/carvaan-features-hero-760.webp" />
+          <img src="/img/carvaan-features-hero.webp" width="1280" height="720" alt="" fetchPriority="high" />
+        </picture>
         <video ref={videoRef} className={'feature-cover__video' + (playing ? ' is-playing' : '')}
-          muted playsInline loop preload="none" aria-hidden="true">
-          <source src="/video/carvaan-features-hero.mp4" type="video/mp4"/>
-        </video>
+          muted playsInline loop preload="none" aria-hidden="true" />
         <div className="feature-cover__copy">
           <p className="eyebrow">CARVAAN Features</p>
           <h1>Plan the route.<br />Ride together.</h1>

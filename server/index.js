@@ -1,6 +1,5 @@
 'use strict';
 
-const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
 const { createApp } = require('./app');
@@ -10,8 +9,7 @@ const { db } = require('./db');
 const { renderPage } = require('../.build/web.cjs');
 const port = Number(process.env.PORT) || 3000;
 const siteUrl = process.env.SITE_URL || 'http://localhost:' + port;
-const clientPath = path.join(__dirname, '../.build/client.js');
-const assetUrl = '/assets/client.js?v=' + fs.statSync(clientPath).mtimeMs.toString(36);
+const assets = require('../.build/client-assets.json');
 
 const store = {
   get: (sql, params = []) => db.prepare(sql).get(...params),
@@ -24,9 +22,13 @@ const app = createApp({
   store,
   renderPage,
   siteUrl,
-  assetUrl,
+  assets,
   mountAssets(app) {
-    app.get('/assets/client.js', (_req, res) => res.sendFile(clientPath, { dotfiles: 'allow' }));
+    app.use('/assets', express.static(path.join(__dirname, '../.build/assets'), {
+      index: false,
+      immutable: true,
+      maxAge: '1y',
+    }));
     app.use(express.static(path.join(__dirname, '../public'), {
       index: false,
       maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0,

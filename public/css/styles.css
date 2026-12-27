@@ -1,9 +1,9 @@
 /* CARVAAN website */
-@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/Poppins-Regular.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/fonts/Poppins-Medium.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/Poppins-SemiBold.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(/fonts/Poppins-Bold.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(/fonts/Poppins-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(/fonts/Poppins-Regular-latin.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/fonts/Poppins-Medium-latin.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/Poppins-SemiBold-latin.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(/fonts/Poppins-Bold-latin.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(/fonts/Poppins-ExtraBold-latin.woff2) format("woff2")}
 
 :root{
   --bg:#0e0e12;--bg2:#17181d;--bg3:#1f2026;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
@@ -356,8 +356,9 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 
 /* Feature directory */
 .feature-guide { --guide-gutter:clamp(22px,5vw,96px); }
-.feature-cover { position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(450px,42vw,800px); margin-top:calc(-1 * var(--nav-h)); padding-top:var(--nav-h); background:#15191a url(/img/carvaan-features-hero.webp) center/cover; border-bottom:1px solid var(--line); }
-.feature-cover__video { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; opacity:0; }
+.feature-cover { position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(450px,42vw,800px); margin-top:calc(-1 * var(--nav-h)); padding-top:var(--nav-h); background:#15191a; border-bottom:1px solid var(--line); }
+.feature-cover__poster,.feature-cover__poster img,.feature-cover__video { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; }
+.feature-cover__video { opacity:0; }
 .feature-cover__video.is-playing { opacity:1; }
 .feature-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#090b10a3,transparent 28%),linear-gradient(90deg,#10121694,transparent 65%); }
 .feature-cover__copy { align-self:center; padding:clamp(42px,5vw,82px) var(--guide-gutter); }
@@ -388,8 +389,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .feature-story__copy p:not(.eyebrow) { color:var(--soft); margin-top:14px; max-width:52ch; }
 .feature-story__copy blockquote { margin:18px 0 0; padding-left:14px; border-left:2px solid var(--accent); }
 @media(max-width:760px) {
-  .feature-cover { background-position:76% center; }
-  .feature-cover__video { object-position:76% center; }
+  .feature-cover__poster img,.feature-cover__video { object-position:76% center; }
   .feature-cover::before { background:linear-gradient(100deg,#101216db,#10121666); }
   .feature-cover__copy { padding-block:32px; }
   .feature-story { display:flex; flex-direction:column; align-items:stretch; gap:20px; }
@@ -406,7 +406,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   background:
     linear-gradient(180deg,#0e0e12b3,transparent 32%),
     linear-gradient(90deg,#1011159c,#10111555 48%,transparent 78%),
-    url(/img/how-it-works-hero.jpg) right center/cover #101115;
+    url(/img/how-it-works-hero-1440.webp) right center/cover #101115;
   border-bottom:1px solid var(--line);
 }
 .manual-head h1 { max-width:16ch; }
@@ -415,7 +415,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 @media(max-width:760px) {
   .manual-head {
     background-image:linear-gradient(180deg,#0e0e12c2,transparent 35%),
-      linear-gradient(90deg,#101115d1,#10111575), url(/img/how-it-works-hero.jpg);
+      linear-gradient(90deg,#101115d1,#10111575), url(/img/how-it-works-hero-760.webp);
   }
 }
 
@@ -479,7 +479,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   background:
     linear-gradient(180deg,#0b0d12b3,transparent 28%,transparent 72%,#0e0e12e6),
     linear-gradient(90deg,#101317bf 0%,#10131760 44%,transparent 76%),
-    url(/img/about-chai-stop.jpg) right center/cover #181c23;
+    url(/img/about-chai-stop-1440.webp) right center/cover #181c23;
 }
 .about-hero__copy { max-width:53ch; }
 .about-hero h1 { font-size:clamp(3rem,5.9vw,6.5rem); letter-spacing:-.055em; line-height:1; color:var(--about-ink); }
@@ -513,7 +513,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   .about-hero {
     min-height:clamp(570px,82svh,715px);
     align-items:end;
-    background-image:linear-gradient(180deg,#0b0d12b8,transparent 28%,#0b0d1272 52%,#0e0e12 100%), url(/img/about-chai-stop.jpg);
+    background-image:linear-gradient(180deg,#0b0d12b8,transparent 28%,#0b0d1272 52%,#0e0e12 100%), url(/img/about-chai-stop-760.webp);
     background-position:center,80% center;
   }
   .about-intro__inner,.about-purpose__row { grid-template-columns:1fr; }

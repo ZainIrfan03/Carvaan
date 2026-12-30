@@ -3,11 +3,16 @@ import { BRAND, PAGE_COMPONENTS, PAGE_TITLES, ROUTES } from '../shared/site.cjs'
 import App from './App';
 import * as pageComponents from './pageComponents';
 
-export function renderPage(pageData, siteUrl, assets) {
+export function renderPage(pageData, siteUrl, assets, sharePath) {
   const { page } = pageData;
   const admin = page === 'admin';
   const title = page === 'home' ? BRAND.name + ' — ' + PAGE_TITLES.home : PAGE_TITLES[page] + ' — ' + BRAND.name;
   const canonical = ROUTES[page] ? siteUrl + ROUTES[page] : undefined;
+  const share = BRAND.share;
+  const shareTitle = page === 'home' ? share.title : title;
+  const shareDescription = page === 'home' ? share.description : BRAND.description;
+  const shareImage = siteUrl + share.image;
+  const shareUrl = sharePath ? siteUrl + sharePath : canonical;
   const serialized = JSON.stringify(pageData).replaceAll('<', '\\u003c');
   const Page = pageComponents[PAGE_COMPONENTS[page]];
   const app = renderToString(<App {...pageData} Page={Page} />);
@@ -28,11 +33,19 @@ export function renderPage(pageData, siteUrl, assets) {
         {!admin && <>
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={BRAND.name} />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={BRAND.description} />
-          {canonical && <meta property="og:url" content={canonical} />}
-          <meta property="og:image" content={siteUrl + '/img/og-image.jpg'} />
+          <meta property="og:title" content={shareTitle} />
+          <meta property="og:description" content={shareDescription} />
+          {shareUrl && <meta property="og:url" content={shareUrl} />}
+          <meta property="og:image" content={shareImage} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content={share.width} />
+          <meta property="og:image:height" content={share.height} />
+          <meta property="og:image:alt" content={share.alt} />
           <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={shareTitle} />
+          <meta name="twitter:description" content={shareDescription} />
+          <meta name="twitter:image" content={shareImage} />
+          <meta name="twitter:image:alt" content={share.alt} />
         </>}
         <link rel="stylesheet" href={assets.styles} />
         {admin && <link rel="stylesheet" href={assets.adminStyles} />}

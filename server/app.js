@@ -186,11 +186,11 @@ function createApp({ settings, store, renderPage, assets, siteUrl, contactLimite
   });
 
   // ---------- SEO + static ----------
-  function sendPage(res, page, status = 200) {
+  function sendPage(res, page, status = 200, sharePath) {
     if (page === 'admin') res.set({ 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
     res.status(status).type('html').send(renderPage({
       page, email: CONTACT_EMAIL, profiles, year: new Date().getFullYear(),
-    }, SITE_URL, assets));
+    }, SITE_URL, assets, sharePath));
   }
 
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`));
@@ -199,6 +199,7 @@ function createApp({ settings, store, renderPage, assets, siteUrl, contactLimite
     res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   });
 
+  app.get(BRAND.share.path, (_req, res) => sendPage(res, 'home', 200, BRAND.share.path));
   app.get('/index.html', (_req, res) => res.redirect(301, ROUTES.home));
   app.get(['/sign-up', '/waitlist'], (_req, res) => res.redirect(301, ROUTES.download));
   for (const [page, url] of Object.entries(ROUTES)) {

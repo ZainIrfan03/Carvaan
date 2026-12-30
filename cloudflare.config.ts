@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => ({
     compatibilityFlags: ['nodejs_compat'],
     workersDev: true,
     previewUrls: false,
+    domains: [],
     env: {
       DB: bindings.d1({ id: 'fe47f0a0-895f-4db6-99e1-e13777ab7ec2', name: 'carvaan' }),
       SITE_URL: bindings.text(mode === 'development' ? 'http://localhost:8787' : 'https://carvaan.hello-carvaan.workers.dev'),

@@ -19,10 +19,21 @@ const server = app.listen(0, async () => {
   const good = { full_name: 'Ali Raza', email: 'Ali.Raza@Example.com', city: 'Lahore', phone: '+92 300 1234567', motorcycle_model: 'Honda CB 150F', riding_experience: '3–5 years', riding_frequency: 'Weekly', interested_features: 'Live Rider Tracking', marketing_consent: true };
   try {
     console.log('Public pages');
-    for (const p of ['/', '/privacy', '/terms', '/admin', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/img/hero.webp']) ok((await fetch(base + p)).status === 200, `GET ${p} → 200`);
+    for (const p of ['/', '/privacy', '/terms', '/admin', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/img/carvaan-home-touring-1280.webp']) ok((await fetch(base + p)).status === 200, `GET ${p} → 200`);
     ok((await fetch(base + '/nope')).status === 404, 'unknown page → 404');
     const home = await (await fetch(base + '/')).text();
     ok(!/marshall/i.test(home), 'homepage has no "MARSHALL"');
+    const shareImage = home.match(/<meta property="og:image" content="([^"]+)"/);
+    ok(home.includes('property="og:title" content="CARVAAN | Beyond the Ride"')
+      && home.includes('property="og:image:width" content="1200"'), 'homepage publishes the branded share preview');
+    const preview = shareImage && await fetch(base + new URL(shareImage[1]).pathname, { method: 'HEAD' });
+    ok(preview?.ok && preview.headers.get('content-type') === 'image/jpeg', 'share image is available to crawlers');
+    const sharePage = await fetch(base + '/share');
+    const shareMarkup = await sharePage.text();
+    const socialUrl = shareMarkup.match(/<meta property="og:url" content="([^"]+)"/);
+    ok(sharePage.status === 200 && socialUrl?.[1].endsWith('/share')
+      && shareMarkup.includes('>Beyond the Ride<'), 'fresh share URL serves the home page with its own social URL');
+    ok((await fetch(base + '/img/og-image.jpg')).status === 404, 'old coming-soon artwork is retired');
     ok(!home.includes('__SITE_URL__') && !home.includes('<!--CONTACT-->'), 'template placeholders replaced');
 
     let r = await post('/api/waitlist', good);

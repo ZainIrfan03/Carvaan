@@ -32,6 +32,15 @@ const BRAND = {
   logo: '/img/logo-emblem-sm.webp',
   largeLogo: '/img/logo-emblem-160.webp',
   description: 'A motorcycle riding and group-tour platform for riders in Pakistan.',
+  share: {
+    title: 'CARVAAN | Beyond the Ride',
+    description: 'Plan group rides, stay connected on the road, and share your location with your crew. Built for motorcycle touring in Pakistan.',
+    path: '/share',
+    image: '/img/carvaan-rider-meetup-share.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Motorcyclists meeting beside a bridge in a mountain valley.',
+  },
   email: 'hello.carvaan@gmail.com',
 };
 const SOCIAL_PROFILES = [

@@ -39,6 +39,7 @@ export default function Header({ page }) {
           {NAVIGATION.map(key => <a key={key} {...linkProps(key)}>{NAV_LABELS[key]}</a>)}
         </nav>
         <div className="nav__actions">
+          <a {...linkProps('waitlist', 'btn btn--ghost btn--sm')}>{NAV_LABELS.waitlist}</a>
           <a {...linkProps('download', 'btn btn--primary btn--sm')}>{NAV_LABELS.download}</a>
         </div>
       </div>

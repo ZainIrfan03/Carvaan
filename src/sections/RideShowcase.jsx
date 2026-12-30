@@ -15,9 +15,7 @@ export default function RideShowcase() {
                 <button key={feature.id} type="button" className="tour-option" aria-label={feature.title}
                   aria-pressed={index === selected}
                   onClick={() => selectChapter(index)}>
-                  <span className="tour-marker" aria-hidden="true">
-                    <svg className="ic"><use href={'#i-' + feature.icon}/></svg>
-                  </span>
+                  <span className="tour-marker" aria-hidden="true">0{index + 1}</span>
                   <span className="tour-copy"><strong>{feature.title}</strong><span>{feature.description}</span></span>
                   <span className="tour-short">{feature.label}</span>
                 </button>

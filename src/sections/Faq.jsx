@@ -2,8 +2,8 @@ import { ROUTES } from '../../shared/site.cjs';
 
 const homeQuestions = [
   {
-    question: 'How do I install CARVAAN on Android?',
-    answer: <>Open the <a href={ROUTES.download}>download page</a> and follow the Google Play link. Find CARVAAN in the store, then tap Install on your Android phone.</>,
+    question: 'How can I find out when CARVAAN is available?',
+    answer: <>Join the <a href={ROUTES.waitlist}>waitlist</a> to receive a launch email. You can also check Google Play from the <a href={ROUTES.download}>download page</a>.</>,
     id: 'app-download',
   },
   {

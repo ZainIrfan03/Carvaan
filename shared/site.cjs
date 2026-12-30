@@ -4,6 +4,7 @@ const ROUTES = {
   how: '/how-it-works',
   about: '/about-us',
   contact: '/contact-us',
+  waitlist: '/waitlist',
   download: '/download',
   privacy: '/privacy',
   terms: '/terms',
@@ -15,6 +16,7 @@ const PAGE_COMPONENTS = {
   how: 'HowItWorksPage',
   about: 'AboutPage',
   contact: 'ContactPage',
+  waitlist: 'WaitlistPage',
   download: 'DownloadPage',
   privacy: 'PrivacyPage',
   terms: 'TermsPage',
@@ -24,7 +26,7 @@ const PAGE_COMPONENTS = {
 const PAGE_TITLES = {
   home: 'Smart Motorcycle Riding & Group Ride Platform',
   features: 'Features', how: 'How It Works', about: 'About Us', contact: 'Contact Us',
-  download: 'Download the App', privacy: 'Privacy Policy',
+  waitlist: 'Join Waitlist', download: 'Download the App', privacy: 'Privacy Policy',
   terms: 'Terms & Conditions', admin: 'Admin', notFound: 'Page not found',
 };
 const BRAND = {

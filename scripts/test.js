@@ -16,7 +16,7 @@ const ok = (c, m) => { c ? pass++ : fail++; console.log(`${c ? '  ✔' : '  ✘'
 const server = app.listen(0, async () => {
   const base = `http://127.0.0.1:${server.address().port}`;
   const post = (p, body, headers = {}) => fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
-  const good = { full_name: 'Ali Raza', email: 'Ali.Raza@Example.com', city: 'Lahore', phone: '+92 300 1234567', motorcycle_model: 'Honda CB 150F', riding_experience: '3–5 years', riding_frequency: 'Weekly', interested_features: 'Live Rider Tracking', marketing_consent: true };
+  const good = { full_name: 'Ali Raza', email: 'Ali.Raza@Example.com', city: 'Lahore', age_group: '25–34', phone: '+92 300 1234567', motorcycle_model: 'Honda CB 150F', riding_experience: '3–5 years', riding_frequency: 'Weekly', interested_features: 'Live Rider Tracking', marketing_consent: 'yes' };
   try {
     console.log('Public pages');
     for (const p of ['/', '/privacy', '/terms', '/admin', '/robots.txt', '/sitemap.xml', '/site.webmanifest', '/img/carvaan-home-touring-1280.webp']) ok((await fetch(base + p)).status === 200, `GET ${p} → 200`);
@@ -36,12 +36,29 @@ const server = app.listen(0, async () => {
     ok((await fetch(base + '/img/og-image.jpg')).status === 404, 'old coming-soon artwork is retired');
     ok(!home.includes('__SITE_URL__') && !home.includes('<!--CONTACT-->'), 'template placeholders replaced');
 
-    let r = await post('/api/waitlist', good);
-    ok(r.status === 404, 'retired registration endpoint is closed');
+    console.log('Launch waitlist');
+    for (const page of ['/', '/features', '/how-it-works', '/about-us', '/contact-us', '/download']) {
+      const markup = await (await fetch(base + page)).text();
+      ok(/class="nav__actions"><a href="\/waitlist"[^>]*>Join Waitlist<\/a><a href="\/download"/.test(markup)
+        && /class="app-actions"><a[^>]+href="\/waitlist"[^>]*>Join Waitlist<\/a><a class="store-badge"/.test(markup), `${page} shows the waitlist before the download actions`);
+    }
+    const waitlist = await fetch(base + '/waitlist', { redirect: 'manual' });
+    const waitlistMarkup = await waitlist.text();
+    ok(waitlist.status === 200 && waitlistMarkup.includes('action="/api/waitlist"') && waitlistMarkup.includes('name="age_group"')
+      && waitlistMarkup.includes('Email me when CARVAAN goes live.'), 'waitlist URL serves the registration form');
+    let r = await post('/api/waitlist', { ...good, age_group: 'invalid', marketing_consent: false });
+    let j = await r.json();
+    ok(r.status === 400 && !!j.errors.age_group && !!j.errors.marketing_consent, 'waitlist validates age range and consent');
+    r = await post('/api/waitlist', good);
+    ok(r.status === 201, 'waitlist accepts a valid submission');
+    r = await post('/api/waitlist', { ...good, email: good.email.toUpperCase(), city: 'Karachi' });
+    ok(r.status === 201 && db.prepare('SELECT COUNT(*) AS total FROM registrations').get().total === 1,
+      'case-insensitive retries do not add a row');
     const seed = db.prepare('INSERT INTO registrations (full_name,email,city,riding_frequency,motorcycle_model) VALUES (?,?,?,?,?)');
-    seed.run(good.full_name, good.email.toLowerCase(), good.city, good.riding_frequency, good.motorcycle_model);
     seed.run('Sara Khan','sara@example.com','Karachi',null,null);
-    let j;
+    r = await post('/api/waitlist', { full_name: 'Sara Khan', email: 'Sara@Example.com', city: 'Karachi', age_group: 'Prefer not to say', marketing_consent: true });
+    ok(r.status === 201 && db.prepare('SELECT marketing_consent FROM registrations WHERE email = ?').get('sara@example.com').marketing_consent === 1,
+      'a previous registration can opt in with only the required fields');
     r = await fetch(base + '/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{bad json' });
     ok(r.status === 400, 'malformed JSON → 400');
     r = await post('/api/contact', { message: 'a'.repeat(20000) });
@@ -78,7 +95,8 @@ const server = app.listen(0, async () => {
     j = await (await get('/api/admin/registrations?search=sara')).json();
     ok(j.total === 1 && j.rows[0].city === 'Karachi', 'search works');
     j = await (await get('/api/admin/registrations?city=lahore')).json();
-    ok(j.total === 1, 'city filter works (case-insensitive)');
+    ok(j.total === 1 && j.rows[0]?.age_group === good.age_group && j.rows[0]?.phone === good.phone,
+      'saved details appear in admin and the city filter is case-insensitive');
     j = await (await get('/api/admin/registrations?frequency=Weekly')).json();
     ok(j.total === 1, 'frequency filter works');
     j = await (await get('/api/admin/registrations?search=%25')).json();
@@ -87,7 +105,8 @@ const server = app.listen(0, async () => {
     ok(j.total === 2 && j.cities.length === 2, 'stats: totals and cities');
     r = await get('/api/admin/export.csv');
     const csv = await r.text();
-    ok(/text\/csv/.test(r.headers.get('content-type')) && csv.includes('ali.raza@example.com') && csv.split('\r\n')[0].includes('interested_features'), 'CSV export works');
+    ok(/text\/csv/.test(r.headers.get('content-type')) && csv.includes('ali.raza@example.com')
+      && csv.split('\r\n')[0].includes('age_group') && csv.includes(good.age_group), 'CSV export includes age range');
     seed.run('Evil Test','evil@example.com','Lahore',null,'=HYPERLINK("http://x")');
     ok((await (await get('/api/admin/export.csv')).text()).includes(`"'=HYPERLINK(""http://x"")"`), 'CSV neutralises formula injection');
     const id = db.prepare("SELECT id FROM registrations WHERE email='evil@example.com'").get().id;

@@ -3,6 +3,7 @@ export { default as FeaturesPage } from './pages/FeaturesPage';
 export { default as HowItWorksPage } from './pages/HowItWorksPage';
 export { default as AboutPage } from './pages/AboutPage';
 export { default as ContactPage } from './pages/ContactPage';
+export { default as WaitlistPage } from './pages/WaitlistPage';
 export { default as DownloadPage } from './pages/DownloadPage';
 export { default as PrivacyPage } from './pages/PrivacyPage';
 export { default as TermsPage } from './pages/TermsPage';

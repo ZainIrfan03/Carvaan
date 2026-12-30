@@ -9,7 +9,8 @@ export default function Footer({ email, year }) {
         <h4>Explore</h4>
         <ul>
           {['about', 'features', 'how'].map(key => <li key={key}><a href={ROUTES[key]}>{NAV_LABELS[key]}</a></li>)}
-          <li><a href={ROUTES.home + '#faq'}>FAQ</a></li><li><a href={ROUTES.download}>Download the App</a></li>
+          <li><a href={ROUTES.home + '#faq'}>FAQ</a></li>
+          {['waitlist', 'download'].map(key => <li key={key}><a href={ROUTES[key]}>{NAV_LABELS[key]}</a></li>)}
         </ul>
       </nav>
       <div><h4>Contact</h4><p className="contact">{email ? <a href={'mailto:' + email}>{email}</a> : <a href={ROUTES.contact}>Contact Us</a>}</p></div>

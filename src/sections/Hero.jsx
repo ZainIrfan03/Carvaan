@@ -1,5 +1,4 @@
-import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
-
+import AppActions from '../components/AppActions';
 import { useHeroVideo } from '../hooks/useHeroVideo';
 
 export default function Hero() {
@@ -16,12 +15,7 @@ export default function Hero() {
         <h1>CARVAAN</h1>
         <h2 className="hero__tagline grad">Beyond the Ride</h2>
         <p className="lead">Plan group rides, stay connected on the road and get help when you need it. Built for motorcycle touring in Pakistan.</p>
-        <div className="hero__cta">
-          <a className="store-badge" href={GOOGLE_PLAY_URL} aria-label="Find CARVAAN on Google Play">
-            <img src="/img/google-play-mark.svg" width="26" height="30" alt="" />
-            <span><small>GET IT ON</small><strong>Google Play</strong></span>
-          </a>
-        </div>
+        <AppActions />
       </div>
     </section>
   );

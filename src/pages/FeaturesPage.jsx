@@ -1,7 +1,7 @@
 import { featureGroups } from '../../shared/featureGroups';
 import FeatureVisual from '../components/FeatureVisual';
 import { useHeroVideo } from '../hooks/useHeroVideo';
-import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
+import AppActions from '../components/AppActions';
 
 export default function FeaturesPage() {
   const { videoRef, playing } = useHeroVideo('/video/carvaan-features-hero-1120.mp4', '/video/carvaan-features-hero-720.mp4');
@@ -18,10 +18,7 @@ export default function FeaturesPage() {
           <p className="eyebrow">CARVAAN Features</p>
           <h1>Plan the route.<br />Ride together.</h1>
           <p>From choosing a chai stop to finding your group on the map, explore the tools for motorcycle touring in Pakistan.</p>
-          <a className="store-badge" href={GOOGLE_PLAY_URL} aria-label="Find CARVAAN on Google Play">
-            <img src="/img/google-play-mark.svg" width="26" height="30" alt=""/>
-            <span><small>GET IT ON</small><strong>Google Play</strong></span>
-          </a>
+          <AppActions />
         </div>
       </header>
       <div className="feature-stories">

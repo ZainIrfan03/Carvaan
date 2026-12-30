@@ -2,9 +2,9 @@
 
 A website for **CARVAAN**, a motorcycle riding and group-tour app for riders in Pakistan.
 
-- The public site includes Features, How It Works, About Us, Contact Us, and a Google Play download page.
+- The public site includes Features, How It Works, About Us, Contact Us, and a Google Play download page. Riders can join the launch waitlist at `/waitlist`.
 - Contact Us validates submissions and saves messages to SQLite. The password-protected dashboard at `/admin` shows them in the contact inbox.
-- The dashboard also manages historical registrations with search, filters, pagination, CSV export and deletion.
+- The dashboard also manages waitlist registrations with search, filters, pagination, CSV export and deletion. Use the consent column when preparing the launch email list.
 
 ## Stack
 | Part | Choice |
@@ -37,13 +37,13 @@ Use `npm run dev` to rebuild React and restart the server on changes. Run the te
 Open `/admin` and sign in with the credentials from `.env`. The contact inbox opens first. Admin data routes require an authenticated session.
 
 ## Database
-SQLite stores contact messages and historical registrations. The SQL files in `migrations/` run automatically at startup.
+SQLite stores contact messages and waitlist registrations. The SQL files in `migrations/` run automatically at startup.
 
 ## Cloudflare Workers and D1
 
 Cloudflare hosts the site at https://carvaan.hello-carvaan.workers.dev.
 The Worker uses the same Express routes and React pages as the local server.
-Its D1 binding, DB, stores Contact Us messages and historical registrations.
+Its D1 binding, DB, stores Contact Us messages and waitlist registrations.
 
 1. Run npm ci and sign in with npx cf auth login.
 2. Apply any pending SQL migrations with npx cf d1 migrations apply fe47f0a0-895f-4db6-99e1-e13777ab7ec2.

@@ -1,7 +1,7 @@
 import { FEATURES, FREQUENCIES } from '../../shared/formOptions.cjs';
 import { formatDate } from './formatDate';
 
-const columns = ['#', 'Name', 'Email', 'City', 'Phone', 'Motorcycle', 'Experience', 'Frequency', 'Top feature', 'Consent', 'Registered', ''];
+const columns = ['#', 'Name', 'Email', 'City', 'Age range', 'Phone', 'Motorcycle', 'Experience', 'Frequency', 'Top feature', 'Consent', 'Registered', ''];
 export const emptyFilters = { search: '', city: '', frequency: '', feature: '' };
 
 function FilterSelect({ name, label, value, options, onChange }) {
@@ -28,7 +28,7 @@ export default function Registrations({ cities, filters, changeFilter, reset, da
       <tbody>
         {!rows.length && <tr><td className="empty" colSpan={columns.length}>No registrations found.</td></tr>}
         {rows.map(item => <tr key={item.id}>
-          {[item.id, item.full_name, item.email, item.city, item.phone, item.motorcycle_model, item.riding_experience, item.riding_frequency, item.interested_features, item.marketing_consent ? 'Yes' : 'No', formatDate(item.created_at)].map((value, index) => <td key={columns[index]}>{value || '—'}</td>)}
+          {[item.id, item.full_name, item.email, item.city, item.age_group, item.phone, item.motorcycle_model, item.riding_experience, item.riding_frequency, item.interested_features, item.marketing_consent ? 'Yes' : 'No', formatDate(item.created_at)].map((value, index) => <td key={columns[index]}>{value || '—'}</td>)}
           <td><button className="del" type="button" onClick={() => onDelete(item)}>Delete</button></td>
         </tr>)}
       </tbody>

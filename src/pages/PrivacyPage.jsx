@@ -2,14 +2,14 @@ export default function PrivacyPage() {
   return (
     <div className="page"><div className="wrap wrap--narrow">
     <h1>Privacy Policy</h1><p className="upd">Last updated: November 2026</p>
-    <p>This policy explains what the CARVAAN website collects through its contact form and how we use it.</p>
+    <p>This policy explains what the CARVAAN website collects through its waitlist and contact forms and how we use it.</p>
     <h2>What we collect</h2>
-    <ul><li><b>Previous registrations:</b> Records submitted before launch included your full name, email address and city.</li>
-    <li>Optional details included phone number, motorcycle model, riding experience, how often you ride, and the CARVAAN feature that interests you most.</li>
-    <li><b>Your consent</b> to receive updates, and the date and time you signed up.</li>
+    <ul><li><b>Waitlist registrations:</b> Your full name, email address, city, and the age range you select. You can choose “Prefer not to say” for age.</li>
+    <li>Optional details include your phone number, motorcycle model, riding experience, how often you ride, and the CARVAAN feature that interests you most.</li>
+    <li><b>Your consent</b> to receive a launch email, and the date and time you signed up.</li>
     <li><b>Contact messages:</b> your name, email address, phone number, message and the time you sent it.</li></ul>
     <h2>Why we collect it</h2>
-    <ul><li>To send product updates to riders who previously agreed to receive them.</li>
+    <ul><li>To notify riders who asked to receive an email when CARVAAN goes live.</li>
     <li>To understand who our riders are and which features matter most, so we can decide what to build first.</li>
     <li>To read and reply to messages sent through Contact Us.</li></ul>
     <h2>How we protect and share it</h2>

@@ -1,4 +1,4 @@
-import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
+import AppActions from '../components/AppActions';
 import ResponsiveImage from '../components/ResponsiveImage';
 
 export default function AboutPage() {
@@ -9,10 +9,7 @@ export default function AboutPage() {
           <p className="eyebrow">About CARVAAN</p>
           <h1>Built for the people you ride with.</h1>
           <p>Inspired by Pakistani riders and the conversations that happen when the helmets come off.</p>
-          <a className="store-badge" href={GOOGLE_PLAY_URL} aria-label="Find CARVAAN on Google Play">
-            <img src="/img/google-play-mark.svg" width="26" height="30" alt="" />
-            <span><small>GET IT ON</small><strong>Google Play</strong></span>
-          </a>
+          <AppActions />
         </div>
       </header>
 

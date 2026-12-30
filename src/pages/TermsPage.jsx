@@ -6,7 +6,7 @@ export default function TermsPage() {
     <h1>Terms &amp; Conditions</h1><p className="upd">Last updated: November 2026</p>
     <p>By using this website you agree to the following terms.</p>
     <h2>1. About this website</h2>
-    <p>This website introduces the CARVAAN riding app, available on Google Play.</p>
+    <p>This website introduces the CARVAAN riding app and lets you join the waitlist for a launch email.</p>
     <h2>2. Contacting the team</h2>
     <p>Please provide accurate details when contacting the team so we can respond to your question.</p>
     <h2>3. Safety</h2>

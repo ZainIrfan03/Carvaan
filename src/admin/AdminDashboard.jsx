@@ -94,7 +94,7 @@ export default function AdminDashboard({ onLogout }) {
     <main className="adm-main">
       <nav className="adm-views" aria-label="Admin views">
         <button className="btn btn--ghost btn--sm" type="button" aria-pressed={view === 'inbox'} onClick={() => openView('inbox')}>Contact inbox</button>
-        <button className="btn btn--ghost btn--sm" type="button" aria-pressed={view === 'registrations'} onClick={() => openView('registrations')}>Previous registrations</button>
+        <button className="btn btn--ghost btn--sm" type="button" aria-pressed={view === 'registrations'} onClick={() => openView('registrations')}>Waitlist registrations</button>
       </nav>
       {error && <p role="alert">{error}</p>}
       {view === 'inbox' ? <ContactMessages onLogout={onLogout} /> : <>

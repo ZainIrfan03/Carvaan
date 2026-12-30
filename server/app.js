@@ -7,6 +7,7 @@ const rateLimit = require('express-rate-limit');
 
 const { BRAND, ROUTES, SOCIAL_PROFILES } = require('../shared/site.cjs');
 const { validateContact } = require('../shared/validateContact.cjs');
+const { validateWaitlist } = require('../shared/validateWaitlist.cjs');
 function createApp({ settings, store, renderPage, assets, siteUrl, contactLimiter, loginLimiter, mountAssets }) {
   const IS_PROD = settings.NODE_ENV === 'production';
   const contactEmail = settings.CONTACT_EMAIL || BRAND.email;
@@ -74,6 +75,34 @@ function createApp({ settings, store, renderPage, assets, siteUrl, contactLimite
     res.status(201).json({ ok: true });
   });
 
+  app.post('/api/waitlist', submitLimiter, async (req, res) => {
+    const body = req.body || {};
+    if (typeof body.website === 'string' && body.website.trim()) return res.status(201).json({ ok: true });
+    const { errors, data } = validateWaitlist(body);
+    if (Object.keys(errors).length) {
+      return res.status(400).json({ ok: false, message: 'Please check the highlighted fields.', errors });
+    }
+    await store.run(`
+      INSERT INTO registrations (
+        full_name, email, city, age_group, phone, motorcycle_model,
+        riding_experience, riding_frequency, interested_features, marketing_consent
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(lower(email)) DO UPDATE SET
+        age_group = excluded.age_group,
+        marketing_consent = excluded.marketing_consent,
+        phone = COALESCE(registrations.phone, excluded.phone),
+        motorcycle_model = COALESCE(registrations.motorcycle_model, excluded.motorcycle_model),
+        riding_experience = COALESCE(registrations.riding_experience, excluded.riding_experience),
+        riding_frequency = COALESCE(registrations.riding_frequency, excluded.riding_frequency),
+        interested_features = COALESCE(registrations.interested_features, excluded.interested_features)
+      WHERE registrations.age_group IS NULL
+    `, [
+      data.full_name, data.email, data.city, data.age_group, data.phone || null,
+      data.motorcycle_model || null, data.riding_experience || null, data.riding_frequency || null,
+      data.interested_features || null, Number(data.marketing_consent),
+    ]);
+    res.status(201).json({ ok: true });
+  });
 
   // ---------- Admin auth (signed, HttpOnly, SameSite=Strict cookie) ----------
   const sign = (payload) => crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
@@ -172,7 +201,7 @@ function createApp({ settings, store, renderPage, assets, siteUrl, contactLimite
   app.get('/api/admin/export.csv', requireAdmin, async (req, res) => {
     const { clause, params } = buildFilter(req.query);
     const rows = await store.all(`SELECT * FROM registrations ${clause} ORDER BY created_at DESC, id DESC`, params);
-    const cols = ['id', 'full_name', 'email', 'phone', 'city', 'motorcycle_model', 'riding_experience', 'riding_frequency', 'interested_features', 'marketing_consent', 'created_at'];
+    const cols = ['id', 'full_name', 'email', 'phone', 'city', 'motorcycle_model', 'riding_experience', 'riding_frequency', 'interested_features', 'marketing_consent', 'created_at', 'age_group'];
     const csv = '﻿' + [cols.join(','), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\r\n') + '\r\n';
     res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="carvaan-registrations-${new Date().toISOString().slice(0, 10)}.csv"` });
     res.send(csv);
@@ -201,7 +230,7 @@ function createApp({ settings, store, renderPage, assets, siteUrl, contactLimite
 
   app.get(BRAND.share.path, (_req, res) => sendPage(res, 'home', 200, BRAND.share.path));
   app.get('/index.html', (_req, res) => res.redirect(301, ROUTES.home));
-  app.get(['/sign-up', '/waitlist'], (_req, res) => res.redirect(301, ROUTES.download));
+  app.get('/sign-up', (_req, res) => res.redirect(302, ROUTES.waitlist));
   for (const [page, url] of Object.entries(ROUTES)) {
     app.get(url, (_req, res) => sendPage(res, page));
   }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ridePaths, rideQuestions } from '../../shared/pageGuides';
-import { GOOGLE_PLAY_URL } from '../../shared/site.cjs';
+import AppActions from '../components/AppActions';
 import Faq from '../sections/Faq';
 import ResponsiveImage from '../components/ResponsiveImage';
 
@@ -66,8 +66,8 @@ function GuidePanel({ path }) {
         ))}</ol>
       </div>
       <figure className="field-preview">
+        <div className="field-preview__circle" aria-hidden="true" />
         <div className="field-preview__stage">
-          <div className="field-preview__circle" aria-hidden="true" />
           <img src={path.id === 'organise' ? '/img/carvaan-phone-poster.webp' : '/img/carvaan-phone-group.webp'}
             width="624" height="1290" loading="lazy" alt={path.id === 'organise' ? 'New trip form in the CARVAAN app' : 'Rider markers on the group’s live trip map'} />
         </div>
@@ -84,10 +84,7 @@ export default function HowItWorksPage() {
         <p className="eyebrow">How it works</p>
         <h1>Your first ride<br />starts here.</h1>
         <p>Bring a route of your own or meet a group heading your way.</p>
-        <a className="store-badge" href={GOOGLE_PLAY_URL} aria-label="Find CARVAAN on Google Play">
-          <img src="/img/google-play-mark.svg" width="26" height="30" alt="" />
-          <span><small>GET IT ON</small><strong>Google Play</strong></span>
-        </a>
+        <AppActions />
       </header>
       <div className="field-body">
         <section id="choose-guide" className="field-choice">
